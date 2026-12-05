@@ -32,14 +32,16 @@ jobs:
         if: always()
         run: |
           set -e
-          APK=$(find app/build -name "*.apk" | head -1 || true)
+          APK=$(find app/build -name "*arm64-v8a*.apk" | head -1)
+          [ -z "$APK" ] && APK=$(find app/build -name "*.apk" | head -1)
           if [ -z "$APK" ]; then echo "no apk"; exit 0; fi
-          git config user.name ci
-          git config user.email ci@users.noreply.github.com
+          cp "$APK" /tmp/app-release.apk
+          ls -la /tmp/app-release.apk
+          git checkout -- . || true
           git fetch origin dist || true
-          if git rev-parse --verify origin/dist >/dev/null 2>&1; then git checkout -B dist origin/dist; else git checkout --orphan dist; git rm -rf . >/dev/null 2>&1 || true; fi
+          if git rev-parse --verify origin/dist >/dev/null 2>&1; then git checkout -f -B dist origin/dist; else git checkout --orphan dist; git rm -rf . >/dev/null 2>&1 || true; fi
           mkdir -p dist
-          cp "$APK" dist/app-release-unsigned.apk
+          cp /tmp/app-release.apk dist/app-release-unsigned.apk
           sha256sum dist/app-release-unsigned.apk > dist/SHA256.txt
           git add -f dist
           git commit -m "dist: ${GITHUB_SHA:0:7}" || true
