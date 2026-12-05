@@ -1,0 +1,24 @@
+name: chunks
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  chunks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dist
+          fetch-depth: 1
+      - name: Split
+        run: |
+          set -e
+          rm -rf chunks && mkdir -p chunks
+          split -b 2000000 -d -a 2 app-release-unsigned.apk chunks/part_
+          ls -la chunks | head
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          git add -f chunks
+          git commit -m "chunks: ${GITHUB_SHA:0:7}" || true
+          git push origin HEAD:dist
