@@ -1,0 +1,40 @@
+name: build
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: SDK components
+        run: |
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.0.13004108" "cmake;3.22.1" "platforms;android-37" >/dev/null
+      - name: Build release
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease -Plumi.oss=true --no-daemon --stacktrace
+      - name: Publish dist
+        run: |
+          set -e
+          APK=$(find app/build -name "*.apk" -path "*release*" | head -1)
+          echo "APK=$APK"
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          git fetch origin dist || true
+          if git rev-parse --verify origin/dist >/dev/null 2>&1; then git checkout -B dist origin/dist; else git checkout --orphan dist; git rm -rf . >/dev/null 2>&1 || true; fi
+          mkdir -p dist
+          cp "$APK" dist/app-release-unsigned.apk
+          sha256sum dist/app-release-unsigned.apk > dist/SHA256.txt
+          git add -f dist
+          git commit -m "dist: ${GITHUB_SHA:0:7}" || true
+          git push -f origin dist
