@@ -26,12 +26,12 @@ data class ReaderColors(
     companion object {
         /** 日间模式（默认） */
         val Light = ReaderColors(
-            background = Color(0xFFFBFBFC),
-            surface = Color.White,
-            textPrimary = Color(0xFF1C1C1E),
-            textSecondary = Color(0xFF6E6E73),
+            background = Color(0xFF000000),
+            surface = Color(0xFF1C1C1E),
+            textPrimary = Color(0xFFFFFFFF),
+            textSecondary = Color(0xFFC7C7CC),
             accent = Color(0xFF6C231D),
-            divider = Color(0xFFE5E5EA),
+            divider = Color(0xFF38383A),
             scrim = Color.Black.copy(alpha = 0.4f)
         )
 
@@ -39,8 +39,8 @@ data class ReaderColors(
         val Dark = ReaderColors(
             background = Color(0xFF000000),
             surface = Color(0xFF1C1C1E),
-            textPrimary = Color(0xFFEBEBF5),
-            textSecondary = Color(0xFF98989D),
+            textPrimary = Color(0xFFFFFFFF),
+            textSecondary = Color(0xFFC7C7CC),
             accent = Color(0xFFD4736A),
             divider = Color(0xFF38383A),
             scrim = Color.Black.copy(alpha = 0.6f)
@@ -48,23 +48,23 @@ data class ReaderColors(
 
         /** 护眼模式 */
         val Sepia = ReaderColors(
-            background = Color(0xFFF5E6D3),
-            surface = Color(0xFFFAF0E6),
-            textPrimary = Color(0xFF3E2723),
-            textSecondary = Color(0xFF6D4C41),
+            background = Color(0xFF000000),
+            surface = Color(0xFF1C1C1E),
+            textPrimary = Color(0xFFFFFFFF),
+            textSecondary = Color(0xFFC7C7CC),
             accent = Color(0xFF6C231D),
-            divider = Color(0xFFD7CCC8),
+            divider = Color(0xFF38383A),
             scrim = Color.Black.copy(alpha = 0.4f)
         )
 
         /** 绿色模式 */
         val Green = ReaderColors(
-            background = Color(0xFFE8F5E9),
-            surface = Color(0xFFF1F8F2),
-            textPrimary = Color(0xFF1B5E20),
-            textSecondary = Color(0xFF4E7A50),
+            background = Color(0xFF000000),
+            surface = Color(0xFF1C1C1E),
+            textPrimary = Color(0xFFFFFFFF),
+            textSecondary = Color(0xFFC7C7CC),
             accent = Color(0xFF2E7D32),
-            divider = Color(0xFFC8E6C9),
+            divider = Color(0xFF38383A),
             scrim = Color.Black.copy(alpha = 0.4f)
         )
     }
